@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+    <h2>Review Booking</h2>
+    <p><b>Main Guest:</b> {{ booking.main_name }}</p>
+    <p><b>Room:</b> {{ booking.room_id }}</p>
+    <p><b>Dates:</b> {{ booking.check_in }} to {{ booking.check_out }}</p>
+    <form method="POST" style="display: flex; flex-direction: column;">
+        <label>Remarks:</label>
+        <textarea name="remarks"></textarea>
+        <div style="margin-top:12px;">
+          <button name="action" value="approve" type="submit" class="button">Approve</button>
+          <button name="action" value="reject" type="submit" class="button" style="background:#c93030;">Reject</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+  <h2>Manage Rooms</h2>
+  <form method="POST">
+    <label>Room Code: <input name="code" required></label>
+    <label>AC: <input type="checkbox" name="is_ac"></label>
+    <label>Floor: <input name="floor" required></label>
+    <label>Number: <input name="number" type="number" required></label>
+    <button class="button">Add Room</button>
+  </form>
+  <h3>Room List</h3>
+  <table>
+    <tr><th>Code</th><th>AC</th><th>Floor</th><th>Number</th></tr>
+    {% for r in rooms %}
+    <tr>
+      <td>{{ r.code }}</td>
+      <td>{{ 'AC' if r.is_ac else 'Non-AC' }}</td>
+      <td>{{ r.floor }}</td>
+      <td>{{ r.number }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  <a href="{{ url_for('admin.dashboard') }}" class="button">Back to Admin Dashboard</a>
+</div>
+{% endblock %}

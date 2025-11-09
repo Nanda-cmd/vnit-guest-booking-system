@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+  <h2>Booking Status Analytics</h2>
+  <table style="width:380px; margin:30px auto 0 auto; border-collapse:collapse; font-size:1.08rem;">
+    <thead style="background:#e7f7ee;">
+      <tr>
+        <th style="padding:12px 16px; border-bottom:1.5px solid #10b981;">Status</th>
+        <th style="padding:12px 16px; border-bottom:1.5px solid #10b981;">Count</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s, count in status_counts %}
+      <tr style="background:{% if loop.index0 % 2 == 0 %}#fcfdfb{% else %}#f1faf6{% endif %};">
+        <td style="padding:10px 16px;">{{ s }}</td>
+        <td style="padding:10px 16px;">{{ count }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

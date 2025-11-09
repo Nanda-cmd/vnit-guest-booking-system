@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card animated-card">
+    <h2>Create Account</h2>
+    <form method="POST">
+        <label>Name:</label>
+        <input name="name" required>
+        <label>Username:</label>
+        <input name="username" required>
+        <label>Password:</label>
+        <input name="password" type="password" required>
+        <label>Register As:</label>
+        <select name="role" required>
+            <option value="student">Student</option>
+            <option value="faculty">Faculty</option>
+        </select>
+        <button type="submit" class="button">Register</button>
+    </form>
+</div>
+{% endblock %}

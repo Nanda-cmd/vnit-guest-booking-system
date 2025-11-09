@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+    <h2>Faculty Dashboard</h2>
+    <table border="0" cellpadding="10" style="width:100%">
+        <tr>
+            <th>Main Guest</th>
+            <th>Room</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Status</th>
+            <th>Remarks</th>
+            <th>Action</th>
+        </tr>
+        {% for b in bookings %}
+        <tr>
+            <td>{{ b.main_name }}</td>
+            <td>{{ b.room_id }}</td>
+            <td>{{ b.check_in }}</td>
+            <td>{{ b.check_out }}</td>
+            <td>{{ b.status }}</td>
+            <td>{{ b.remarks or '-' }}</td>
+            <td>
+              <a href="{{ url_for('faculty.review', booking_id=b.id) }}" class="button">Review</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7">No bookings pending approval.</td></tr>
+        {% endfor %}
+    </table>
+
+  
+
+
+
+</div>
+{% endblock %}

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>VNIT Guest House FAQs - Textured Background</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato&display=swap" />
+  <style>
+    /* White subtle textured background using CSS */
+    body {
+      font-family: 'Lato', Tahoma, Geneva, Verdana, sans-serif;
+      background: white;
+      background-image: radial-gradient(circle, rgba(240,240,240,0.4) 1px, transparent 1px),
+                        radial-gradient(circle, rgba(240,240,240,0.4) 1px, transparent 1px);
+      background-position: 0 0, 15px 15px;
+      background-size: 30px 30px;
+      color: #3b0261;
+      margin: 3rem auto;
+      max-width: 800px;
+      line-height: 1.7;
+    }
+    /* Heading styling with gradient and shadow to stand out */
+    h1 {
+      color: #5a0f99;
+      margin-bottom: 2rem;
+      font-weight: 900;
+      font-size: 2.5rem;
+      text-align: center;
+      background: linear-gradient(90deg, #7c47c9, #5a0f99);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 2px 2px 8px rgba(90, 15, 153, 0.3);
+      letter-spacing: 1.1px;
+    }
+    ul.faq-list {
+      list-style-type: disc;
+      padding-left: 24px;
+    }
+    ul.faq-list li {
+      margin-bottom: 2.5rem;
+      padding-left: 1rem;
+    }
+    .question {
+      font-weight: 700;
+      cursor: pointer;
+      color: #7c47c9;
+      margin-bottom: 0.8rem;
+      list-style-position: inside;
+      font-size: 1.15rem;
+    }
+    .answer {
+      max-height: 0;
+      overflow: hidden;
+      padding-left: 1.5rem;
+      color: #3b0261;
+      line-height: 1.6;
+      font-size: 1rem;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+    }
+    .answer.show {
+      max-height: 500px; /* large enough to show full content */
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Frequently Asked Questions - VNIT Guest House</h1>
+
+  <ul class="faq-list">
+    <li>
+      <div class="question">How can I book a room at the VNIT Guest House?</div>
+      <div class="answer">Students can book rooms by submitting an online request through the VNIT Guest House Booking portal. Verification and payment processes are integrated into the system.</div>
+    </li>
+
+    <li>
+      <div class="question">Who approves my booking request?</div>
+      <div class="answer">Faculty advisors verify and approve booking requests to ensure student eligibility before the payment is processed and the room is allocated.</div>
+    </li>
+
+    <li>
+      <div class="question">What payment methods are accepted for booking?</div>
+      <div class="answer">Payments may be made online through secure digital payment gateways integrated within the booking system, supporting net banking, cards, and UPI.</div>
+    </li>
+
+    <li>
+      <div class="question">Can I cancel or modify my booking?</div>
+      <div class="answer">Yes, cancellations or modifications can be requested through the portal prior to the check-in date, and the cancellation policy will apply as per the VNIT Guest House guidelines.</div>
+    </li>
+
+    <li>
+      <div class="question">Are the booking and payment status updates available in real-time?</div>
+      <div class="answer">Yes, the system provides real-time tracking of booking approval statuses and payment confirmations via notifications and the user portal.</div>
+    </li>
+
+    <li>
+      <div class="question">Is there a limit on how many days I can book a room?</div>
+      <div class="answer">There is generally a stay duration limit based on availability, typically up to a few days. Detailed policies are available on the booking portal.</div>
+    </li>
+  </ul>
+
+  <script>
+    document.querySelectorAll('.question').forEach(q => {
+      q.addEventListener('click', () => {
+        const answer = q.nextElementSibling;
+        answer.classList.toggle('show');
+      });
+    });
+  </script>
+</body>
+</html>

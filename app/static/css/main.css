@@ -1,0 +1,52 @@
+body {
+    background: linear-gradient(132deg,#f8ffae,#43c6ac,#191654,#b224ef,#7579ff 100%);
+    font-family: 'Montserrat', Arial, sans-serif;
+    margin:0;
+    min-height:100vh;
+    background-size: 400% 400%;
+    animation: GradientFlow 18s ease infinite;
+}
+.button, .nav-btn {
+    background: linear-gradient(135deg,#6e8efb,#a777e3);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 32px;
+    font-size: 1.12rem;
+    cursor: pointer;
+    margin:10px 2px;
+    transition: 0.18s;
+    box-shadow:0 3px 10px rgba(120,85,255,.11);
+    font-weight: bold;
+    text-shadow: 1px 0 7px #492dd3cc;
+}
+.button:hover, .nav-btn:hover { background:linear-gradient(135deg,#fa8e41,#f83600); color: #fff; box-shadow:0 0 16px #f8ffae77; }
+.card, .welcome-card {
+    background:#fff7ffed; border-radius:28px;
+    box-shadow:0 10px 32px #bfa7ed55; margin:35px auto 35px auto; max-width:650px; padding:49px 39px 41px;
+    animation:cardPop 0.7s ease-in-out;
+}
+.animated-card { animation: cardPop 0.6s cubic-bezier(.48,1.39,.46,.78) 1; }
+@keyframes cardPop { from{transform: scale(.95);} to{transform: scale(1);} }
+@keyframes GradientFlow {
+  0%{background-position:0 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0 50%}
+}
+.nav {background: linear-gradient(92deg,#5468ff,#a777e3 74%); color:#fff;padding:1.2rem 2rem; border-radius:0 0 35px 35px; font-size:1.5rem; display:flex; justify-content:space-between; align-items:center;}
+.nav-title {font-weight:bold; color:#fff; text-decoration:none; letter-spacing:1px; font-size:1.25em;}
+.nav-btn {font-size:1.05em; margin-left:42px;}
+.flash { padding: 13px 22px; margin: 10px 0; border-radius: 15px; font-weight:600; animation:flashFade 2s 1 alternate;}
+.flash.success {background:#d3ffe6; color:#13602b;}
+.flash.error {background:#fae6e9; color:#b41838;}
+@keyframes flashFade { from { opacity:0.8; } to { opacity:1; } }
+input, select { padding:13px; margin:13px 0; box-shadow:0 0 6px #dde; border-radius:9px; border:1px solid #a5aeee; width:95%; font-size:1.07rem; }
+label {font-weight:800; color:#a777e3; text-transform:uppercase; letter-spacing:1px;}
+table.modern-table {width:100%; border-collapse:collapse; background:#fafbff; margin-top:15px; border-radius:18px; overflow:hidden;box-shadow:0 2px 4px #dad3f033;}
+table.modern-table th, table.modern-table td {padding:11px 7px;text-align:left; border-bottom:1px solid #eee;}
+tr.row-status-approved {background:#deffe5e6;}
+tr.row-status-pending {background:#fffbdcc2;}
+tr.row-status-rejected {background:#ffeaeaee;}
+.fun-pulse {margin:22px 0 0 0; font-size:1.08em; color:#5022b1; animation:pulseIt 2s infinite alternate;}
+@keyframes pulseIt {from{letter-spacing:1px;color:#a461ff;}to{letter-spacing:2.5px;color:#ff861a;}}
+.hotel-dot {color:gold; margin:0 7px; font-size:0.9em;}

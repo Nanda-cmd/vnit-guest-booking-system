@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+  <h2>Booking History (All Bookings)</h2>
+  <table style="width:100%; border-collapse:collapse; margin-top:22px; font-size:1.07rem;">
+    <thead style="background:#e7f7ee;">
+      <tr>
+        <th style="padding:12px 8px; border-bottom:1.5px solid #10b981;">User</th>
+        <th style="padding:12px 8px; border-bottom:1.5px solid #10b981;">Room</th>
+        <th style="padding:12px 8px; border-bottom:1.5px solid #10b981;">From</th>
+        <th style="padding:12px 8px; border-bottom:1.5px solid #10b981;">To</th>
+        <th style="padding:12px 8px; border-bottom:1.5px solid #10b981;">Status</th>
+        <th style="padding:12px 8px; border-bottom:1.5px solid #10b981;">Remarks</th>
+        <th style="padding:12px 8px; border-bottom:1.5px solid #10b981;">Created At</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for b in logs %}
+      <tr style="background:{% if loop.index0 % 2 == 0 %}#fcfdfb{% else %}#f1faf6{% endif %};">
+        <td style="padding:10px 8px;">{{ b.main_name }}</td>
+        <td style="padding:10px 8px;">{{ b.room_id }}</td>
+        <td style="padding:10px 8px;">{{ b.check_in }}</td>
+        <td style="padding:10px 8px;">{{ b.check_out }}</td>
+        <td style="padding:10px 8px;">{{ b.status }}</td>
+        <td style="padding:10px 8px;">{{ b.remarks or '-' }}</td>
+        <td style="padding:10px 8px;">{{ b.created_at }}</td>
+      </tr>
+    {% else %}
+      <tr>
+        <td colspan="7" style="text-align:center; padding:10px;">No bookings yet.</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <div style="margin-top:40px; text-align:center;">
+    <a href="{{ url_for('admin.dashboard') }}" class="button" style="background:#10b981; color:white; border:none; font-weight:600; font-size:1.05rem;">Back to Admin Dashboard</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+  <h1>Admin Dashboard</h1>
+  <div style="display:flex; flex-direction:column; gap:22px; align-items:flex-start; margin-top:30px;">
+    <a href="{{ url_for('admin.analytics') }}" class="button" style="min-width:300px; background:#10b981; color:white; border:none; text-align:left; font-size:1.07rem;">Analytics/Reports</a>
+    <a href="{{ url_for('admin.history') }}" class="button" style="min-width:300px; background:#10b981; color:white; border:none; text-align:left; font-size:1.07rem;">Booking History</a>
+    <a href="{{ url_for('admin.rooms') }}" class="button" style="min-width:300px; background:#10b981; color:white; border:none; text-align:left; font-size:1.07rem;">Manage Rooms</a>
+    <a href="{{ url_for('admin.digirecords') }}" class="button" style="min-width:300px; background:#10b981; color:white; border:none; text-align:left; font-size:1.07rem;">Digital Record & Audit System</a>
+  </div>
+</div>
+{% endblock %}

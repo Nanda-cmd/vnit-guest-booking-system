@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+<h2>Room Booking</h2>
+<form method="POST">
+    <label>Main Guest Name:</label><input name="main_name" required pattern="[A-Za-z ]{2,60}">
+    <label>Age:</label><input name="age" type="number" min="18" max="120" required>
+    <label>Phone:</label><input name="phone" pattern="^[6-9][0-9]{9}$" maxlength="10" minlength="10" required>
+    <label>Aadhar Number:</label><input name="aadhar" pattern="\d{12}" maxlength="12" minlength="12" required>
+    <label>Email (for guest):</label><input name="guest_email" type="email" required>
+    <label>Faculty Email:</label><input name="faculty_email" type="email" required>
+    <label>No. of Males:</label><input name="num_males" type="number" min="0" max="100" required>
+    <label>No. of Females:</label><input name="num_females" type="number" min="0" max="100" required>
+    <label>AC or Non-AC:</label><select name="requested_ac" required><option value="ac">AC</option><option value="nonac">Non-AC</option></select>
+    <label>Floor:</label><select name="requested_floor" required><option value="G">Ground</option><option value="F">First</option></select>
+    <label>Check-in:</label><input type="date" name="check_in" required>
+    <label>Check-out:</label><input type="date" name="check_out" required>
+    <label>Rooms needed:</label><input type="number" name="num_rooms" min="1" max="10" required>
+    <button type="submit" class="button">Book Now</button>
+    <a href="{{ url_for('hotel_suggestions') }}" class="button">AI Hotel Suggestions</a>
+
+</form>
+{% if hotels %}
+  <div class="flash error"><b>Nearby hotels:</b><ul>{% for h in hotels %}<li>{{h}}</li>{% endfor %}</ul></div>
+{% endif %}
+</div>
+{% endblock %}

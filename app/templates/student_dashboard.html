@@ -1,0 +1,69 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+  <div style="display:flex; justify-content:center; margin-bottom:20px;">
+    <a href="{{ url_for('student.book') }}" class="button" style="background:#10b981; font-size:1.14rem; min-width:170px;">
+      Book Room
+    </a>
+  </div>
+  <h2 style="text-align:center;">Your Bookings</h2>
+  <table style="width:98%; margin:0 auto 0 auto; border-collapse:collapse; font-size:1.05rem;">
+    <thead style="background:#e7f7ee;">
+      <tr>
+        <th style="padding:10px 8px; border-bottom:2.5px solid #10b981;">Guesthouse</th>
+        <th style="padding:10px 8px; border-bottom:2.5px solid #10b981;">Rooms</th>
+        <th style="padding:10px 8px; border-bottom:2.5px solid #10b981;">From</th>
+        <th style="padding:10px 8px; border-bottom:2.5px solid #10b981;">To</th>
+        <th style="padding:10px 8px; border-bottom:2.5px solid #10b981;">Status</th>
+        <th style="padding:10px 8px; border-bottom:2.5px solid #10b981;">Remarks</th>
+        <th style="padding:10px 8px; border-bottom:2.5px solid #10b981;">Payment</th>
+        <th style="padding:10px 8px; border-bottom:2.5px solid #10b981;">Receipt</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for b in bookings %}
+      <tr style="background:
+          {% if b.status == 'Rejected' %}#fdecec
+          {% elif loop.index0 % 2 == 0 %}#fcfdfb
+          {% else %}#f1faf6
+          {% endif %};">
+        <td style="text-align:center;">{{ b.room_id }}</td>
+        <td style="text-align:center;">{{ b.num_males + b.num_females }}</td>
+        <td style="text-align:center;">{{ b.check_in }}</td>
+        <td style="text-align:center;">{{ b.check_out }}</td>
+        <td style="text-align:center;">
+          <span style="font-weight:500;
+            color:
+              {% if b.status == 'FacultyApproved' %}#10b981
+              {% elif b.status == 'PaymentPending' %}#06b6d4
+              {% elif b.status == 'Confirmed' %}#256d37
+              {% elif b.status == 'Rejected' %}#c93030
+              {% else %}#343434{% endif %};">
+            {{ b.status }}
+          </span>
+        </td>
+        <td style="text-align:center;">{{ b.remarks or '-' }}</td>
+        <td style="text-align:center;">
+          {% if b.status == "FacultyApproved" %}
+            <a class="button" style="background:#10b981;" href="{{ url_for('student.pay', booking_id=b.id) }}">Pay</a>
+          {% elif b.status == "PaymentPending" %}
+            <span style="color:#857f6d;">Awaiting Faculty Approval</span>
+          {% elif b.status == "Confirmed" %}
+            <span style="color:#256d37;">Paid & Confirmed</span>
+          {% else %}-{% endif %}
+        </td>
+        <td style="text-align:center;">
+          {% if b.status == "Confirmed" %}
+            <a href="{{ url_for('student.receipt', booking_id=b.id) }}" class="button" style="background:#10b981;">Get Receipt</a>
+          {% else %}-{% endif %}
+        </td>
+      </tr>
+    {% else %}
+      <tr>
+        <td colspan="8" style="text-align:center;color:#aaa;">No bookings yet.</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

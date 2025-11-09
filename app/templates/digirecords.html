@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>VNIT Guest House Digital Record & Audit</title>
+<style>
+  body {
+    font-family: 'Lato', Tahoma, Geneva, Verdana, sans-serif;
+    max-width: 900px;
+    margin: 2rem auto;
+    background-color: #f6f0fb;
+    color: #3b0261;
+    padding: 1rem;
+  }
+  h1 {
+    color: #5a0f99;
+  text-align: center;
+  margin-bottom: 2rem;
+  font-weight: 900;
+  font-size: 2.5rem;
+  letter-spacing: 1.5px;
+  text-shadow: 3px 3px 7px rgba(90, 15, 153, 0.5);
+  }
+  input, select {
+    padding: 0.4rem;
+    margin: 0.5rem 0 1rem 0;
+    width: 200px;
+    font-size: 1rem;
+    border: 1px solid #7c47c9;
+    border-radius: 4px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+  }
+  th, td {
+    padding: 0.7rem;
+    border: 1px solid #a288d7;
+    text-align: left;
+  }
+  th {
+    background-color: #7c47c9;
+    color: white;
+  }
+  tbody tr:nth-child(even) {
+    background-color: #e7dff8;
+  }
+</style>
+</head>
+<body>
+
+<h1>VNIT Guest House - Digital Record & Audit System</h1>
+
+<label for="searchInput">Search Records:</label>
+<input type="text" id="searchInput" placeholder="Search by booking ID, user, status..." />
+
+<label for="filterType">Filter by Event Type:</label>
+<select id="filterType">
+  <option value="all">All</option>
+  <option value="booking">Booking</option>
+  <option value="approval">Approval</option>
+  <option value="payment">Payment</option>
+  <option value="cancellation">Cancellation</option>
+</select>
+
+<table>
+  <thead>
+    <tr>
+      <th>Event ID</th>
+      <th>User</th>
+      <th>Event Type</th>
+      <th>Timestamp</th>
+      <th>Remarks</th>
+    </tr>
+  </thead>
+  <tbody id="auditTableBody">
+    <!-- Records will be dynamically inserted here -->
+  </tbody>
+</table>
+
+<script>
+  // Sample audit log records
+  const auditRecords = [
+    { id: 'BK001', user: 'Rahul Sharma', type: 'booking', timestamp: '2025-11-01T09:15:00', remarks: 'Requested Room 101' },
+    { id: 'AP001', user: 'Faculty Advisor', type: 'approval', timestamp: '2025-11-01T10:00:00', remarks: 'Approved booking BK001' },
+    { id: 'PM001', user: 'Rahul Sharma', type: 'payment', timestamp: '2025-11-01T10:30:00', remarks: 'Paid INR 1000' },
+    { id: 'BK002', user: 'Anita Deshmukh', type: 'booking', timestamp: '2025-11-02T11:00:00', remarks: 'Requested Room 102' },
+    { id: 'CA001', user: 'Anita Deshmukh', type: 'cancellation', timestamp: '2025-11-03T14:00:00', remarks: 'Cancelled booking BK002' },
+    { id: 'BK003', user: 'Sunil Verma', type: 'booking', timestamp: '2025-11-04T08:00:00', remarks: 'Requested Room 201' }
+  ];
+
+  const tableBody = document.getElementById('auditTableBody');
+  const searchInput = document.getElementById('searchInput');
+  const filterType = document.getElementById('filterType');
+
+  function renderTable(records) {
+    tableBody.innerHTML = '';
+    if (records.length === 0) {
+      tableBody.innerHTML = '<tr><td colspan="5" style="text-align:center;">No matching records found</td></tr>';
+      return;
+    }
+    records.forEach(record => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${record.id}</td>
+        <td>${record.user}</td>
+        <td>${record.type.charAt(0).toUpperCase() + record.type.slice(1)}</td>
+        <td>${new Date(record.timestamp).toLocaleString()}</td>
+        <td>${record.remarks}</td>
+      `;
+      tableBody.appendChild(tr);
+    });
+  }
+
+  function filterAndSearch() {
+    const searchTerm = searchInput.value.toLowerCase();
+    const typeFilter = filterType.value;
+
+    const filtered = auditRecords.filter(record => {
+      const matchesType = (typeFilter === 'all') || (record.type === typeFilter);
+      const matchesSearch =
+        record.id.toLowerCase().includes(searchTerm) ||
+        record.user.toLowerCase().includes(searchTerm) ||
+        record.remarks.toLowerCase().includes(searchTerm);
+      return matchesType && matchesSearch;
+    });
+    renderTable(filtered);
+  }
+
+  searchInput.addEventListener('input', filterAndSearch);
+  filterType.addEventListener('change', filterAndSearch);
+
+  // Initial render
+  renderTable(auditRecords);
+</script>
+
+</body>
+</html>

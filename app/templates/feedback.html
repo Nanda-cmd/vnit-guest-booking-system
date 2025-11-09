@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Guest Feedback and Reviews - VNIT Guest House</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato&display=swap" />
+  <style>
+    body {
+      font-family: 'Lato', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f4fa;
+      color: #2c1a52;
+      margin: 2rem;
+      max-width: 700px;
+    }
+    h1, h2 {
+      color: #5a0f99;
+    }
+    form {
+      border: 1px solid #c5a5e2;
+      background: #e7dff8;
+      padding: 1rem;
+      border-radius: 6px;
+      margin-top: 1rem;
+      margin-bottom: 2rem;
+    }
+    label {
+      display: block;
+      margin-top: 0.75rem;
+      font-weight: 600;
+      color: #5a0f99;
+    }
+    textarea, input[type="text"], select {
+      width: 100%;
+      padding: 0.5rem;
+      margin-top: 0.25rem;
+      border: 1px solid #7c47c9;
+      border-radius: 4px;
+      background-color: #faf6ff;
+      color: #3b0261;
+      font-family: 'Lato', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    button {
+      background-color: #7c47c9;
+      color: white;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #5a0f99;
+    }
+    .reviews {
+      border-top: 1px solid #a288d7;
+      margin-top: 2rem;
+      padding-top: 1rem;
+    }
+    .review {
+      border-bottom: 1px solid #a288d7;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+    }
+    .review:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+    .review .name {
+      font-weight: 700;
+      color: #530d8e;
+    }
+    .review .rating {
+      color: #7c47c9;
+      font-weight: 700;
+    }
+    .review .comment {
+      margin-top: 0.5rem;
+      white-space: pre-wrap;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>VNIT Guest House - Guest Feedback</h1>
+  <p>Your feedback helps us improve the experience for all guests. Please share your thoughts and ratings.</p>
+
+  <form id="feedback-form">
+    <label for="name">Your Name</label>
+    <input type="text" id="name" placeholder="Enter your name" required>
+
+    <label for="rating">Rating</label>
+    <select id="rating" required>
+      <option value="">Select rating</option>
+      <option value="5">★★★★★ Excellent</option>
+      <option value="4">★★★★ Very Good</option>
+      <option value="3">★★★ Good</option>
+      <option value="2">★★ Fair</option>
+      <option value="1">★ Poor</option>
+    </select>
+
+    <label for="comment">Comments</label>
+    <textarea id="comment" rows="4" placeholder="Write your feedback here..." required></textarea>
+
+    <button type="submit">Submit Feedback</button>
+  </form>
+
+  <section class="reviews" id="reviews-section">
+    <h2>Previous Guest Reviews</h2>
+    <div id="reviews-list">
+      <!-- Reviews will be appended here -->
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('feedback-form');
+    const reviewsList = document.getElementById('reviews-list');
+
+    // Sample existing reviews
+    let reviews = [
+      { name: "Rahul Sharma", rating: 5, comment: "Great stay! Rooms were clean and staff was helpful." },
+      { name: "Anita Deshmukh", rating: 4, comment: "Comfortable and convenient location. Would recommend." },
+      { name: "Sunil Verma", rating: 3, comment: "Average experience. Food options could improve." }
+    ];
+
+    function renderReviews() {
+      reviewsList.innerHTML = '';
+      if (reviews.length === 0) {
+        reviewsList.innerHTML = '<p>No reviews yet. Be the first to share your feedback!</p>';
+        return;
+      }
+      reviews.forEach(({ name, rating, comment }) => {
+        const reviewEl = document.createElement('div');
+        reviewEl.classList.add('review');
+        reviewEl.innerHTML = `
+          <div class="name">${name}</div>
+          <div class="rating">${'★'.repeat(rating)}${'☆'.repeat(5 - rating)}</div>
+          <div class="comment">${comment}</div>
+        `;
+        reviewsList.appendChild(reviewEl);
+      });
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const rating = Number(form.rating.value);
+      const comment = form.comment.value.trim();
+
+      if (!name || !rating || !comment) {
+        alert('Please fill out all fields.');
+        return;
+      }
+
+      reviews.unshift({ name, rating, comment });
+      form.reset();
+      renderReviews();
+    });
+
+    // Initial render
+    renderReviews();
+  </script>
+</body>
+</html>

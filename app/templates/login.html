@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card animated-card">
+  <h2>Login Portal</h2>
+  <form method="POST">
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username" required>
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password" required>
+    <button class="button" type="submit">Login</button>
+  </form>
+  <div style="font-size: 0.95em; color:#b1a7e0; margin-top:16px">
+    ['admin', 'faculty', 'student'] users registered by admin<br>or ask the demo person to provide credentials.
+  </div>
+</div>
+{% endblock %}

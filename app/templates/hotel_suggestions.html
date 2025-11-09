@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Hotel Suggestions | VNIT AI Assistant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      background: linear-gradient(120deg, #5ce1e6 0%, #a174e6 100%);
+      min-height: 100vh;
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    .container {
+      max-width: 650px;
+      margin: 42px auto 0 auto;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 10px 22px #a174e633;
+      padding: 32px 25px 25px 25px;
+    }
+    h1 {
+      font-size: 2rem;
+      color: #1b3564;
+      letter-spacing: 0.02em;
+      margin-bottom: 7px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .desc {
+      font-size: 1.17rem;
+      color: #7731a7;
+      text-align: center;
+      margin-bottom: 30px;
+      font-weight: 500;
+    }
+    .hotel-row {
+      display: flex;
+      align-items: center;
+      border-radius: 13px;
+      margin-bottom: 22px;
+      background: #f5f5fc;
+      box-shadow: 0 2px 8px #978eba18;
+      padding: 18px 14px 15px 14px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .hotel-info {
+      flex: 1 1 60%;
+      min-width: 210px;
+    }
+    .hotel-name {
+      font-size: 1.14rem;
+      font-weight: 700;
+      color: #384181;
+      margin-bottom: 2px;
+    }
+    .hotel-addr {
+      font-size: 0.97rem;
+      color: #58606c;
+      margin-bottom: 6px;
+    }
+    .hotel-detail {
+      font-size: 0.95rem;
+      color: #0b8e7e;
+      margin-bottom: 1px;
+    }
+    .map-btn {
+      background: #10b6f7;
+      color: #fff;
+      border: none;
+      padding: 9px 24px;
+      border-radius: 7px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .19s;
+      margin-top: 4px;
+      display: inline-block;
+    }
+    .map-btn:hover { background: #14b876; }
+    @media (max-width: 650px) {
+      .container { padding: 14px 2vw;}
+      .hotel-row { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Hotel Suggestions Near VNIT 🎯</h1>
+    <div class="desc">AI-selected hotels when guest house rooms are unavailable. All within easy reach of VNIT, with links to Maps for live directions and info.</div>
+    
+    <div class="hotel-row">
+      <div class="hotel-info">
+        <div class="hotel-name">Hotel Orange Residency</div>
+        <div class="hotel-addr">Amravati Rd, near VNIT Gate, Nagpur 440033</div>
+        <div class="hotel-detail">3.8⭐ · ₹1500/night · 600m from VNIT</div>
+      </div>
+      <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Hotel+Orange+Residency+Nagpur" target="_blank">View on Maps</a>
+    </div>
+    <div class="hotel-row">
+      <div class="hotel-info">
+        <div class="hotel-name">CityScape Premier</div>
+        <div class="hotel-addr">Opp. VNIT Backgate, Bajaj Nagar, Nagpur</div>
+        <div class="hotel-detail">4.1⭐ · ₹1700/night · 850m from VNIT</div>
+      </div>
+      <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=CityScape+Premier+Nagpur" target="_blank">View on Maps</a>
+    </div>
+    <div class="hotel-row">
+      <div class="hotel-info">
+        <div class="hotel-name">The Urban Inn</div>
+        <div class="hotel-addr">Plot 23, Pratap Nagar, Nagpur 440022</div>
+        <div class="hotel-detail">4.0⭐ · ₹1400/night · 1.1km from VNIT</div>
+      </div>
+      <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=The+Urban+Inn+Nagpur" target="_blank">View on Maps</a>
+    </div>
+    <div class="hotel-row">
+      <div class="hotel-info">
+        <div class="hotel-name">Paradise Grand Stay</div>
+        <div class="hotel-addr">Sitabuldi Main Road, Nagpur</div>
+        <div class="hotel-detail">3.9⭐ · ₹1300/night · 2.2km from VNIT</div>
+      </div>
+      <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Paradise+Grand+Stay+Nagpur" target="_blank">View on Maps</a>
+    </div>
+    <!-- Add more hotels if needed -->
+    
+    <div style="margin-top: 24px; text-align: center;">
+      <a href="{{ url_for('student.dashboard') }}" style="color:#2e72ca;font-weight:600;">&larr; Back to Dashboard</a>
+    </div>
+  </div>
+</body>
+</html>

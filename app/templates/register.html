@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+  <h2>Student Registration</h2>
+  <form method="POST" style="display:flex; flex-direction:column; gap:14px; max-width:340px">
+    <label for="name">Name:</label>
+    <input name="name" required>
+    <label for="username">Username:</label>
+    <input name="username" required>
+    <label for="password">Password:</label>
+    <input name="password" type="password" required>
+    <!-- Remove the role select! -->
+    <button type="submit" class="button">Register</button>
+  </form>
+</div>
+{% endblock %}

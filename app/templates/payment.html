@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+  <h2>Upload Payment Screenshot</h2>
+  <p>Booking: {{ booking.room_id }} <br> Amount: ₹{{ booking.price }}</p>
+<img src="{{ url_for('static', filename='img/qr.png') }}" alt="QR Code" style="width:240px;">
+  <form method="POST" enctype="multipart/form-data">
+    <label>Upload payment screenshot:</label>
+    <input type="file" name="payment_ss" accept="image/*" required><br>
+    <button class="button" type="submit">Submit Payment</button>
+  </form>
+</div>
+{% endblock %}

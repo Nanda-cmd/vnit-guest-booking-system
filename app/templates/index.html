@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="welcome-card animated-div">
+  <h1 style="font-size:2.5rem; letter-spacing:3px;">Welcome</h1>
+  <h3>Book, Approve, Manage Instantly. Now with Smart AI Features.</h3>
+  <hr>
+  <div class="role-boxes" style="display:flex; justify-content:center; gap:16px; margin-bottom:18px;">
+    <a href="/auth/login">
+      <button class="button" style="background:#10b981; color:#fff; border:none;">Login</button>
+    </a>
+    <a href="/auth/register">
+      <button class="button" style="background:#10b981; color:#fff; border:none;">Register / create an account</button>
+    </a>
+  </div>
+  <div style="margin-top:30px; display:flex; gap:18px; justify-content:center; flex-wrap:wrap;">
+    <a href="{{ url_for('accommodation') }}" class="button" style="min-width:170px;">Accommodation</a>
+    <a href="{{ url_for('faqs') }}" class="button" style="min-width:120px;">FAQS</a>
+    <a href="{{ url_for('contactus') }}" class="button" style="min-width:120px;">Contact Us</a>
+    <a href="{{ url_for('contactus') }}" class="button" style="min-width:240px;">Feedback of VNIT accommodation</a>
+  </div>
+  <div class="fun-pulse">Peak periods are now predicted with AI!</div>
+</div>
+{% endblock %}

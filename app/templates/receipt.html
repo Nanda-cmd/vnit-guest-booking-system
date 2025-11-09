@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+  <h2>Booking Receipt</h2>
+  <p>Name: {{ booking.main_name }}<br>
+     Age: {{ booking.age }}<br>
+     Phone: {{ booking.phone }}<br>
+     Aadhar: {{ booking.aadhar }}<br>
+     Room: {{ room.code }} ({{ 'AC' if room.is_ac else 'Non-AC' }})<br>
+     Floor: {{ room.floor }}<br>
+     Dates: {{ booking.check_in }} to {{ booking.check_out }}<br>
+     Guest Email: {{ booking.guest_email }}<br>
+     Total Paid: <b>₹{{ booking.price }}</b> <br>
+     Status: <b style="color:green">Payment Successful</b><br>
+  </p>
+  <button onclick="window.print()" class="button">Print Receipt</button>
+</div>
+{% endblock %}

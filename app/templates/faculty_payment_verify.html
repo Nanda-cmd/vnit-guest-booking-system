@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+  <h2>Verify Payment for Booking {{ booking.id }}</h2>
+  <p>Student: {{ booking.main_name }}<br>Room: {{ booking.room_id }}</p>
+  <p>
+    <b>Receipt Image: </b>
+    {% if booking.payment_filename %}
+      <img src="{{ url_for('static', filename='payments/' + booking.payment_filename) }}" alt="Payment Screenshot" style="width:250px;">
+    {% else %}
+      No payment uploaded yet.
+    {% endif %}
+  </p>
+  <form method="POST">
+    <label>Remarks:</label>
+    <textarea name="remarks"></textarea>
+    <button name="action" value="approve" class="button" type="submit">Approve Payment</button>
+    <button name="action" value="reject" class="button" style="background:#c93030;" type="submit">Reject/Ask Again</button>
+  </form>
+</div>
+{% endblock %}

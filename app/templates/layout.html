@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>VNIT Guest House Booking</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <link rel="icon" href="https://img.icons8.com/fluency/48/000000/hotel-building.png">
+  <style>
+    .main-bg {
+      background: url("/static/vnit.jpg") no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      width: 100vw;
+      margin: 0;
+      padding: 0;
+    }
+    .nav {
+      background: linear-gradient(90deg, #8e99f3 0%, #be6ae2 100%);
+      padding: 16px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+  </style>
+</head>
+<body style="margin:0">
+  <nav class="nav">
+    <a class="nav-title" href="/">🏨 VNIT Guest House</a>
+    {% if current_user.is_authenticated %}
+      <a class="nav-btn" href="/auth/logout">Logout</a>
+    {% endif %}
+  </nav>
+  <div class="main-bg">
+    <div class="main">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+</body>
+</html>
